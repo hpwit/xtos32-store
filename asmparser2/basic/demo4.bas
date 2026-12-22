@@ -1,0 +1,20 @@
+10 REM EIGHT QUEENS
+20 N = 8 : DIM Q(8)
+30 R = 1 : Q(1) = 0
+40 IF R = 0 THEN 200
+50 Q(R) = Q(R) + 1
+60 IF Q(R) > N THEN R = R - 1 : GOTO 40
+70 OK = 1
+80 FOR I = 1 TO R - 1
+90 IF Q(I) = Q(R) OR ABS(Q(I) - Q(R)) = R - I THEN OK = 0 : I = R
+100 NEXT I
+110 IF OK = 0 THEN 50
+120 IF R < N THEN R = R + 1 : Q(R) = 0 : GOTO 40
+130 S = S + 1
+140 IF S > 1 THEN 50
+150 FOR I = 1 TO N
+160 FOR J = 1 TO N
+170 IF Q(I) = J THEN PRINT "Q "; ELSE PRINT ". ";
+180 NEXT J : PRINT : NEXT I
+190 GOTO 50
+200 PRINT S; "solutions"

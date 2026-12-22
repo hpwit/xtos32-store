@@ -1,0 +1,7 @@
+10 REM SINE WAVES
+20 FOR A = 0 TO 12.6 STEP 0.35
+30 S = INT(30 + 24 * SIN(A)) : C = INT(30 + 24 * COS(A))
+40 IF S < C THEN PRINT TAB(S); "*"; TAB(C); "o"
+50 IF S > C THEN PRINT TAB(C); "o"; TAB(S); "*"
+60 IF S = C THEN PRINT TAB(S); "#"
+70 NEXT A
